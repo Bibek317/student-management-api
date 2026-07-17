@@ -4,6 +4,10 @@ package com.example.demo.service;
 import org.springframework.stereotype.Service;
 import com.example.demo.repository.StudentRepository;
 import com.example.demo.model.Student;
+import com.example.demo.dto.request.CreateStudentRequest;
+import com.example.demo.dto.response.StudentResponse;
+import com.example.demo.mapper.StudentMapper;
+
 import java.util.List;
 
 @Service
@@ -21,4 +25,13 @@ public class StudentService{
     public Student saveStudent( Student student){
         return repository.save(student);
     }
+    
+    public StudentResponse create(CreateStudentRequest request) {
+
+   	 Student student = StudentMapper.toModel(request);
+
+   	 repository.save(student);
+
+   	 return StudentMapper.toResponse(student);
+	}
 }

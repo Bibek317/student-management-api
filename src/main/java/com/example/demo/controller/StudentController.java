@@ -2,8 +2,13 @@ package com.example.demo.controller;
 
 import com.example.demo.service.StudentService;
 import com.example.demo.model.Student;
+import com.example.demo.dto.response.StudentResponse;
+import com.example.demo.mapper.StudentMapper;
+import com.example.demo.dto.request.CreateStudentRequest;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -23,7 +28,8 @@ public class StudentController{
     }
     
     @PostMapping
-	public Student create(@RequestBody Student student) {
-    	return service.saveStudent(student);
+	public ResponseEntity<StudentResponse> create( @Valid @RequestBody CreateStudentRequest studentRequest) {
+        
+        return ResponseEntity.ok(service.create(studentRequest));
 	}
 }

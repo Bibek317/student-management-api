@@ -4,6 +4,26 @@ build/
 *.class
 *.jar
 *.apk
+target/
+
+target/
+*.class
+*.log
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.mvn/wrapper/maven-wrapper.jar
+
+
+
+target/
+*.class
+*.log
+.idea/
+.vscode/
+*.iml
 
 # IDE files
 .idea/
