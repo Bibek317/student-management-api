@@ -1,10 +1,6 @@
 # Build files
 build/
-.gradle/
-*.class
-*.jar
-*.apk
-target/
+
 
 target/
 *.class

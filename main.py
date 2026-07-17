@@ -2,15 +2,24 @@ from faker import Faker
 import requests
 import random
 
-fake = Faker()
+fake = Faker("en_IN")
 
 for i in range(100):
     data = {
         "name": fake.name(),
-        "rollNo": i + 1,
+        "rollNo": i + 100,
         "age": random.randint(18, 30),
         "email": fake.email(),
-        "subject": fake.random_element(["Math", "Physics", "CS", "Biology","spring boot","django","fastapi","rust"]),
+        "subject": fake.random_element([
+            "Math", "Physics", "CS", "Biology",
+            "Spring Boot", "Django", "FastAPI", "Rust"
+        ]),
     }
 
-    requests.post("http://localhost:8080/students", json=data)
+    response = requests.post(
+        "http://localhost:8080/students",
+        json=data
+    )
+
+    print(response.status_code)
+    print(response.text)

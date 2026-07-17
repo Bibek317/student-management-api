@@ -1,7 +1,23 @@
-# Project
+# Student Management API
 
-Welcome to this project!
+A REST API built with:
 
-## Getting Started
+- Java 21+
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Maven
 
-Add your project description here.
+## Features
+
+- Create student
+- List students
+
+## Tech Stack
+
+- Spring Boot
+- Hibernate
+- PostgreSQL
+
+
+
